@@ -229,10 +229,7 @@ def main() -> int:
     ap.add_argument("--out", default="")
     args = ap.parse_args()
     base = f"http://{args.host}:{args.port}"
-    out = Path(args.out) if args.out else Path(
-        "/Users/ezanakavuma/Desktop/Lab/project-genesis-review/research/"
-        "genesis_v2_development/runs/feedback_flood"
-    )
+    out = Path(args.out) if args.out else Path(__file__).resolve().parents[2] / "runs" / "feedback_flood"
     out.mkdir(parents=True, exist_ok=True)
     progress_path = out / "PROGRESS.json"
     final_path = out / "FINAL.json"

@@ -175,10 +175,7 @@ def main() -> None:
     args = ap.parse_args()
 
     base = f"http://{args.host}:{args.port}"
-    out = Path(args.out) if args.out else Path(
-        "/Users/ezanakavuma/Desktop/Lab/project-genesis-review/research/"
-        "genesis_v2_development/runs/dictionary_flood"
-    )
+    out = Path(args.out) if args.out else Path(__file__).resolve().parents[2] / "runs" / "dictionary_flood"
     out.mkdir(parents=True, exist_ok=True)
 
     print("building WordNet curriculum…", flush=True)

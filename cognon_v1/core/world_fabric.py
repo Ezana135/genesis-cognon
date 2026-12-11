@@ -32,11 +32,9 @@ FABRIC: list[tuple[str, str, str]] = [
     ("genesis", "HAS_PROPERTY", "local"),
     ("genesis", "USED_FOR", "learning from experience"),
     ("you", "IS_A", "human"),
-    ("you", "IS_A", "founder"),
-    ("ezana", "IS_A", "human"),
-    ("ezana", "IS_A", "founder"),
-    ("founder", "IS_A", "human"),
-    ("founder", "CAN", "teach"),
+    ("you", "IS_A", "learner"),
+    ("learner", "IS_A", "human"),
+    ("learner", "CAN", "teach"),
 
     # —— critical thinking ——
     ("critical thinking", "MEANS", "examining claims by testing evidence, assumptions, and alternatives"),

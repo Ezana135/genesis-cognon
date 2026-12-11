@@ -2226,7 +2226,7 @@ class InteractionEngine:
         """Answer who the human partner is from taught identity facts."""
         bits: list[str] = []
         refs: list[str] = []
-        for label in ("you", "user", "ezana"):
+        for label in ("you", "user"):
             found = self.store.find_by_label(label)
             if not found:
                 continue
@@ -2235,7 +2235,7 @@ class InteractionEngine:
                 continue
             text = described.text
             if label == "you":
-                # "you a founder; is/has ezana" → "You are a founder…"
+                # "you a learner" → "You are a learner…"
                 # Never rewrite ordinary properties (alive, etc.) into "named".
                 body = text
                 if body.lower().startswith("you "):

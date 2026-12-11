@@ -28,7 +28,7 @@ Static assets are local; the page no longer downloads a 3D graph library.
 The default database remains `experiments/cognon_v1/data/cognon_v1.sqlite`.
 `--backup-existing` creates a consistent SQLite backup **before** opening or
 upgrading it. Backups are under that database's sibling `backups/` directory.
-The original sparse-spike Genesis state under Application Support is separate.
+The sparse-spike Genesis SNN candidate is a separate repository (`genesis-snn`) with its own local state.
 Do not merge its NPZ checkpoint into this database.
 
 For an isolated review without touching an existing mind:

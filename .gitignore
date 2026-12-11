@@ -1,9 +1,25 @@
 .venv/
 __pycache__/
 *.py[cod]
-.DS_Store
-cognon_v1/data/*.sqlite
-cognon_v1/data/*.sqlite-*
-*.log
 .pytest_cache/
-.ruff_cache/
+.DS_Store
+*.egg-info/
+dist/
+build/
+runs/
+
+# Live mind state — never publish
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+cognon_v1/data/*.sqlite*
+cognon_v1/data/*.npz
+checkpoints/
+*.npz
+
+# Local logs / secrets
+.env
+.env.*
+*.pem
+*.key
+*.log

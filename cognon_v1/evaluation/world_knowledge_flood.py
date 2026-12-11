@@ -16,17 +16,12 @@ from pathlib import Path
 
 
 IDENTITY = [
-    "ezana is a human",
-    "ezana is a founder",
-    "user is ezana",
-    "you are ezana",
     "you are a human",
-    "you are a founder",
+    "you are a learner",
     "genesis is a mind",
     "genesis is a substrate",
-    "i am ezana",
     "i am a human",
-    "i am a founder",
+    "i am a learner",
 ]
 
 KINDS = [
@@ -420,10 +415,7 @@ def main() -> None:
     rng = random.Random(args.seed)
     turns = _build(rng)
 
-    out_dir = Path(args.out) if args.out else Path(
-        "/Users/ezanakavuma/Desktop/Lab/project-genesis-review/research/"
-        "genesis_v2_development/runs/world_knowledge_flood"
-    )
+    out_dir = Path(args.out) if args.out else Path(__file__).resolve().parents[2] / "runs" / "world_knowledge_flood"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     journal = out_dir / "journal.jsonl"

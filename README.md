@@ -43,18 +43,17 @@ Use Cognon when you care about **inspectable acquired programs** and relation tr
 
 ## Quick start
 
-Requires **Python ≥ 3.11**.
+Requires **Python 3.11+** (3.12 recommended) and NumPy.
 
 ```bash
 git clone https://github.com/Ezana135/genesis-cognon.git
 cd genesis-cognon
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -U pip
-# stdlib-heavy; numpy only if you pull optional numeric paths
-pip install numpy pytest
+pip install .
 
-export PYTHONPATH=.
+mkdir -p cognon_v1/data
 python -u -m cognon_v1.app --host 127.0.0.1 --port 8768 \
   --db cognon_v1/data/cognon_mind.sqlite \
   --cognon-units
@@ -62,11 +61,16 @@ python -u -m cognon_v1.app --host 127.0.0.1 --port 8768 \
 
 Open **http://127.0.0.1:8768/mind** (full URL with port).
 
+Fresh clones start an empty SQLite mind — no personal teaching logs ship in this repo.
+
 ### Example interaction
 
 ```text
-you:  what is philosophy?
-mind: philosophy means …; epistemology is part of philosophy; …
+you:  A cat is a mammal.
+mind: Got it — cat is a mammal.
+
+you:  what is a cat?
+mind: cat is a mammal.
 
 you:  look up https://plato.stanford.edu/entries/epistemology/
 mind: saves a source excerpt as evidence (not verified truth)
@@ -75,7 +79,7 @@ mind: saves a source excerpt as evidence (not verified truth)
 Optional engineer seed (bulk fabric teach, not overnight self-teach):
 
 ```bash
-PYTHONPATH=. python -u cognon_v1/scripts/engineer_seed_smart.py http://127.0.0.1:8768
+python -u cognon_v1/scripts/engineer_seed_smart.py http://127.0.0.1:8768
 ```
 
 ---
