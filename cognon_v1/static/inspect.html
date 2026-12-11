@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Genesis — Inspect learning</title><link rel="stylesheet" href="/static/workspace.css"><script src="/static/inspector.js" defer></script></head>
+<body>
+  <header class="app-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">g</span>Genesis</a><span class="connection" id="connection" role="status"><span class="status-dot"></span><span id="connectionText">Loading state…</span></span><nav class="header-actions" aria-label="Workspace"><a class="quiet" href="/">← Conversation</a></nav></header>
+  <main class="inspector-shell">
+    <div class="inspector-header"><div><span class="eyebrow">READ-ONLY INSPECTION</span><h1>What the runtime uses</h1><p>Explore saved concepts, executable relationships, their evidence, and their dependencies.</p></div><div class="header-actions"><button type="button" class="quiet" id="exportButton" disabled>Export snapshot</button><button type="button" class="primary" id="refreshButton">Refresh</button></div></div>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section class="inspector-stats" id="counts" aria-label="Saved record counts"></section>
+    <div class="inspector-grid">
+      <section class="inspect-panel" aria-label="Records"><div class="panel-heading"><h2>Acquired structure</h2><div class="filter-row"><label class="sr-only" for="recordSearch">Search records</label><input id="recordSearch" class="field" type="search" placeholder="Search a name, expression, or ID…"><label class="sr-only" for="recordKind">Record type</label><select id="recordKind" class="field"><option value="all">All types</option><option value="concept">Concepts</option><option value="relation">Relationships</option><option value="cognon">Learned functions</option><option value="abstraction">Reusable programs</option></select></div></div><div class="record-list" id="records" role="listbox" aria-label="Saved records"></div><span id="recordCount" class="record-count"></span></section>
+      <section class="inspect-panel" aria-label="Selected record"><div class="detail-body" id="detail"><p class="empty-list">Select a record to see what it contains and what supports it.</p></div></section>
+    </div>
+    <section class="inspect-panel graph-panel"><h2>Direct dependencies</h2><p id="graphNote">Select a record to see its actual connections. Positions are for readability; they do not represent activity.</p><svg id="dependencyGraph" viewBox="0 0 900 320" role="img" aria-label="Selected record and its direct dependencies"></svg></section>
+    <p class="revision-row" id="revisions"></p>
+  </main>
+</body>
+</html>

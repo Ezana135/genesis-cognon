@@ -1,0 +1,23 @@
+[project]
+name = "genesis-cognon"
+version = "0.1.0"
+description = "Genesis Cognon — typed Cognon-unit local mind (teach/ask/research)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ezana Kavuma" }]
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["cognon_v1*"]
+
+[tool.pytest.ini_options]
+testpaths = ["cognon_v1/tests"]
+pythonpath = ["."]

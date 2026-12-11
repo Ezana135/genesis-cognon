@@ -1,0 +1,8 @@
+{
+  "url": "fixture://what_is_a_cognon",
+  "title": "Cognon (local fixture)",
+  "retrieval_date": "2026-12-10",
+  "text": "A Cognon is an executable predictive structure in Genesis V2, not a transformer token.",
+  "passage": "A Cognon is an executable predictive structure in Genesis V2.",
+  "license": "fixture"
+}

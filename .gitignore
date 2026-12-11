@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+cognon_v1/data/*.sqlite
+cognon_v1/data/*.sqlite-*
+*.log
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Genesis — Cognon units</title>
+  <link rel="stylesheet" href="/static/workspace.css?v=__MIND_ASSET_V__">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.1/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.1/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="/static/mind.js?v=__MIND_ASSET_V__"></script>
+  <script src="/static/conversation.js?v=__MIND_ASSET_V__" defer></script>
+</head>
+<body class="conversation-page mind-page">
+  <header class="app-header">
+    <a class="brand" href="/mind?v=fire3d" aria-label="Genesis mind"><span class="brand-mark" aria-hidden="true">g</span>Genesis</a>
+    <span class="connection" id="connection" role="status"><span class="status-dot"></span><span id="connectionText">Connecting…</span></span>
+    <nav class="header-actions" aria-label="Workspace">
+      <button class="quiet" id="memoryButton" type="button">Memory</button>
+      <button class="quiet small" id="refreshButton" type="button">Refresh</button>
+      <a class="quiet" href="/inspect">Inspect <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <div class="mind-shell mind-shell-visual">
+    <aside class="mind-viz" aria-label="Mind firing">
+      <div id="view3d"></div>
+      <div id="nodeTip" hidden></div>
+      <div class="viz-overlay">
+        <p class="viz-kicker">COGNON UNITS · 3D</p>
+        <p id="briefNow" class="viz-now">Connecting…</p>
+        <p id="briefSummary" class="viz-summary">—</p>
+        <p id="briefCounts" class="viz-counts">—</p>
+      </div>
+      <div id="mapHint">Each node is an executable Cognon. Answers come from Cognon eval/path — fire = units that ran.</div>
+      <div id="vizLegend" aria-hidden="true">
+        <span class="lg cognon"></span>cognon
+        <span class="lg fire"></span>firing
+        <span class="lg gap"></span>hypothesis
+      </div>
+      <!-- Keep hidden knowing list so conversation.js briefing helpers stay safe -->
+      <ul id="briefKnowing" class="sr-only" hidden aria-hidden="true"></ul>
+    </aside>
+
+    <main class="conversation-shell">
+      <div class="conversation-title">
+        <div><span class="eyebrow">ASK THE MIND</span><h1>Genesis</h1></div>
+        <button class="quiet small" id="clearChatButton" type="button">Clear thread</button>
+      </div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div class="thread" id="history" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions">
+        <section class="empty-state" id="emptyState">
+          <div class="empty-mark" aria-hidden="true">g</div>
+          <h2>Speak to the Cognon fabric</h2>
+          <p>Every unit is a typed Cognon. Teach a relation, then ask — the Cognons that answer light on the left.</p>
+          <div class="starter-row">
+            <button type="button" data-starter="what is life?">what is life?</button>
+            <button type="button" data-starter="what is a human?">what is a human?</button>
+            <button type="button" data-starter="what is electricity?">what is electricity?</button>
+            <button type="button" data-starter="what is blorple?">what is blorple?</button>
+            <button type="button" data-starter="math">math</button>
+            <button type="button" data-starter="what am i">what am i</button>
+          </div>
+          <p class="empty-note">Knowledge stays in this workspace. Ask after you teach.</p>
+        </section>
+      </div>
+      <button id="latestButton" class="latest-button" type="button" hidden>Latest message ↓</button>
+      <section class="composer-area" aria-label="Write a message">
+        <form id="messageForm" class="composer">
+          <div class="compose-mode-row"><div class="mode-switch" role="group" aria-label="Message type">
+            <button type="button" data-mode="ask" aria-pressed="true">Ask</button>
+            <button type="button" data-mode="teach" aria-pressed="false">Teach</button>
+            <button type="button" data-mode="correct" aria-pressed="false">Correct</button>
+          </div><span id="modeHint" class="mode-hint"></span></div>
+          <label class="sr-only" for="input">Message Genesis</label>
+          <textarea id="input" name="message" rows="2" maxlength="12000" placeholder="Teach a fact or ask what it knows…" autocomplete="off"></textarea>
+          <div class="composer-toolbar"><div class="tool-buttons">
+            <button class="tool-button" id="attachButton" type="button" title="Add an image example" aria-label="Add image"><span aria-hidden="true">＋</span><span class="tool-label">Image</span></button>
+            <button class="tool-button" id="cameraButton" type="button" aria-label="Take a camera snapshot">Camera</button>
+            <button class="tool-button" id="micButton" type="button" aria-pressed="false" disabled title="Checking local dictation support">Dictate</button>
+            <button class="tool-button" id="moreButton" type="button" aria-expanded="false" aria-controls="moreTools">More <span aria-hidden="true">⌄</span></button>
+          </div><div class="send-actions"><button type="button" class="quiet" id="stopWaiting" hidden title="Stop waiting in this browser. A request already sent may still finish on the server.">Stop waiting</button><button class="send-button" id="send" type="submit" aria-label="Send message">Send <span aria-hidden="true">↑</span></button></div></div>
+          <div class="more-tools" id="moreTools" hidden>
+            <button type="button" id="teachPhraseButton">Teach a phrase</button>
+            <button type="button" id="researchButton">Read a source URL</button>
+            <button type="button" id="emptyTeachButton" hidden>Teach a phrase</button>
+            <button type="button" id="emptyImageButton" hidden>Show an image</button>
+            <label><input id="speakReplies" type="checkbox"> Read replies aloud</label>
+            <button type="button" id="stopSpeechButton" hidden>Stop audio</button>
+          </div>
+        </form>
+        <div class="composer-footer"><span id="activity" role="status">Connecting to the runtime…</span><span>Enter to send · Shift + Enter for a new line</span></div>
+      </section>
+    </main>
+  </div>
+
+  <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+  <dialog id="memoryDialog" class="drawer-dialog" aria-labelledby="memoryTitle">
+    <div class="dialog-header"><div><span class="eyebrow">SAVED KNOWLEDGE</span><h2 id="memoryTitle">Memory</h2></div><button type="button" class="close-button" data-close="memoryDialog" aria-label="Close memory">×</button></div>
+    <label class="sr-only" for="memorySearch">Search saved knowledge</label><input class="field" id="memorySearch" type="search" placeholder="Search names, relationships, or sources…">
+    <p class="muted small" id="memorySummary"></p><div id="memoryContent" class="memory-content"></div>
+    <div class="dialog-footer"><a class="text-link" href="/inspect">Inspect programs, evidence, and dependencies ↗</a></div>
+  </dialog>
+
+  <dialog id="teachDialog" aria-labelledby="teachTitle">
+    <form id="teachForm">
+      <div class="dialog-header"><div><span class="eyebrow">TEACH WORDING</span><h2 id="teachTitle">Show what a phrase means</h2></div><button type="button" class="close-button" data-close="teachDialog" aria-label="Close teaching">×</button></div>
+      <p class="muted">Pair your wording with its meaning. Two examples with different names can teach a reusable pattern.</p>
+      <label class="field-label" for="teachUtterance">Your phrase</label><textarea class="field" id="teachUtterance" rows="2" required maxlength="2000" placeholder="Write the phrase you want to teach"></textarea>
+      <div class="form-grid"><label class="field-label">Meaning<select class="field" id="teachKind"><option value="teach">A statement</option><option value="query">A question</option></select></label><label class="field-label">Relationship<select class="field" id="teachRelation"><option value="IS_A">is a kind of</option><option value="LOCATED_IN">is in</option><option value="USED_FOR">is used for</option><option value="HAS_PROPERTY">has a property</option><option value="OWNED_BY">belongs to</option><option value="PART_OF">is part of</option><option value="CAN">can</option><option value="BEFORE">comes before</option><option value="REQUIRES">requires</option><option value="CAUSES">causes</option></select></label></div>
+      <div class="form-grid"><label class="field-label">Subject<input class="field" id="teachSubject" required maxlength="160" placeholder="The person or thing"></label><label class="field-label">Object or value<input class="field" id="teachObject" maxlength="160" placeholder="The other thing, place, or property"></label></div>
+      <p id="teachError" class="form-error" role="alert" hidden></p><div class="dialog-footer"><button class="primary" type="submit">Teach this meaning</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="imageDialog" aria-labelledby="imageTitle">
+    <form id="imageForm">
+      <div class="dialog-header"><div><span class="eyebrow">VISUAL EXAMPLE</span><h2 id="imageTitle">Show an image</h2></div><button type="button" class="close-button" data-close="imageDialog" aria-label="Close image">×</button></div>
+      <img id="imagePreview" class="image-preview" alt="Selected image preview">
+      <p class="muted">The current visual learner compares simple object examples. It does not provide general scene descriptions.</p>
+      <label class="field-label" for="imageLabel">Teach a label <span class="optional">optional</span></label><input class="field" id="imageLabel" maxlength="120" placeholder="Leave blank to compare with earlier examples">
+      <p class="form-error" id="imageError" role="alert" hidden></p><div class="dialog-footer"><span id="imageMeta" class="muted small"></span><button type="submit" class="primary">Send image</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="cameraDialog" aria-labelledby="cameraTitle">
+    <div class="dialog-header"><div><span class="eyebrow">SINGLE SNAPSHOT</span><h2 id="cameraTitle">Camera</h2></div><button type="button" class="close-button" data-close="cameraDialog" aria-label="Close camera and release it">×</button></div>
+    <video id="cameraPreview" autoplay playsinline muted></video><p class="muted" id="cameraStatus">Camera starts only after you allow access. Nothing is sent until you take and submit a snapshot.</p>
+    <div class="dialog-footer"><button type="button" class="quiet" data-close="cameraDialog">Stop camera</button><button type="button" class="primary" id="captureButton" disabled>Take snapshot</button></div>
+  </dialog>
+
+  <dialog id="researchDialog" aria-labelledby="researchTitle"><form id="researchForm">
+    <div class="dialog-header"><div><span class="eyebrow">PUBLIC SOURCE</span><h2 id="researchTitle">Read a source</h2></div><button type="button" class="close-button" data-close="researchDialog" aria-label="Close research">×</button></div>
+    <p class="muted">Fetch a public webpage and keep its claims with their source. A source's statement is not automatically verified.</p><label class="field-label" for="sourceUrl">Webpage URL</label><input class="field" id="sourceUrl" type="url" placeholder="https://…" required maxlength="2048"><p class="form-error" id="researchError" role="alert" hidden></p><div class="dialog-footer"><button type="submit" class="primary">Read source</button></div>
+  </form></dialog>
+</body>
+</html>

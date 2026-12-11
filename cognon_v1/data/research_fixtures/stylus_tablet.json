@@ -1,0 +1,10 @@
+{
+  "url": "fixture://stylus_tablet",
+  "title": "Controlled stylus–tablet interaction notes",
+  "retrieval_date": "2026-12-10",
+  "publication_date": null,
+  "author": "lab fixture",
+  "license": "local experimental fixture",
+  "passage": "When a conductive stylus tip contacts a capacitive tablet surface, a digital line may appear. Contact is not guaranteed by proximity alone.",
+  "text": "When a conductive stylus tip contacts a capacitive tablet surface, a digital line may appear. Contact is not guaranteed by proximity alone. A finger can also produce contact events. An ordinary ink pen may look similar but need not trigger the digitizer."
+}
