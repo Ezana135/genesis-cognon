@@ -109,6 +109,15 @@ cognon_v1/
 
 ---
 
+## What is *not* in this repo
+
+- No live personal mind state (`state.npz` / SQLite brains)
+- No API keys, tokens, or `.env` files
+- No local absolute paths from a private lab machine
+- Copyright name is the public author only
+
+Anyone cloning gets a fresh local mind on first run.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
